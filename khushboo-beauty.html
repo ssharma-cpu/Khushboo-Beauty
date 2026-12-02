@@ -1,0 +1,174 @@
+<title>Khushboo Beauty</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;500;600&display=swap">
+<style>
+  /* Layout: rustige, smalle pagina; hero met grote naam, daarna over mij, behandelingen, afspraak. */
+  :root {
+    --bg: #FBF6F7;
+    --surface: #F3E7EA;
+    --fg: #33202E;
+    --muted: #6E5866;
+    --accent: #8C3B5E;
+    --gold: #B9853A;
+    --line: #E4D3D9;
+    --display: "Marcellus", Georgia, "Times New Roman", serif;
+    --body: "Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1E141B; --surface: #2A1C26; --fg: #F4E9EE; --muted: #C3AEBA;
+      --accent: #E39BB8; --gold: #D9AE6A; --line: #3D2B37; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1E141B; --surface: #2A1C26; --fg: #F4E9EE; --muted: #C3AEBA;
+    --accent: #E39BB8; --gold: #D9AE6A; --line: #3D2B37; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: var(--body); font-size: 17px; line-height: 1.65;
+  }
+  .wrap {
+    max-width: 960px; margin: 0 auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; }
+  p { margin: 0; }
+  a { color: var(--accent); }
+  a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  header { border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 18px; }
+  .logo { font-family: var(--display); font-size: 1.35rem; letter-spacing: 0.02em; color: var(--fg); text-decoration: none; }
+  .logo span { color: var(--gold); }
+  nav { display: flex; flex-wrap: wrap; gap: 20px; font-size: 0.95rem; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--accent); }
+
+  .hero .wrap { padding-block: 72px 64px; display: grid; gap: 22px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.78rem; color: var(--gold); font-weight: 600; }
+  .hero h1 { font-size: clamp(2.6rem, 8vw, 4.6rem); line-height: 1.05; }
+  .hero p { max-width: 34rem; color: var(--muted); font-size: 1.12rem; }
+  .meaning { font-size: 0.95rem; color: var(--muted); border-left: 2px solid var(--gold); padding-left: 12px; max-width: 30rem; }
+  .btn {
+    display: inline-block; justify-self: start; background: var(--accent); color: var(--bg);
+    padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;
+  }
+
+  section.block .wrap { padding-block: 56px; display: grid; gap: 24px; }
+  section.alt { background: var(--surface); }
+  h2 { font-size: clamp(1.8rem, 4.5vw, 2.4rem); }
+
+  .about { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; align-items: start; }
+  .about > * { min-width: 0; }
+  .monogram {
+    aspect-ratio: 1; max-width: 220px; width: 100%; border-radius: 50%;
+    border: 1px solid var(--gold); display: grid; place-items: center;
+    font-family: var(--display); font-size: 4rem; color: var(--accent); background: var(--bg);
+  }
+  .about p { max-width: 36rem; font-size: 1.12rem; }
+  .about .sign { font-family: var(--display); font-size: 1.4rem; color: var(--accent); margin-top: 14px; }
+
+  .treatments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+  .treatment { padding: 22px 20px 22px 0; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+  .treatment:nth-child(odd) { border-right: 1px solid var(--line); }
+  .treatment:nth-child(even) { padding-left: 20px; }
+  .treatment h3 { font-size: 1.3rem; }
+  .treatment p { color: var(--muted); font-size: 0.98rem; }
+
+  .contact p { max-width: 36rem; }
+  footer .wrap { padding-block: 28px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
+
+  @media (max-width: 640px) {
+    .about { grid-template-columns: 1fr; }
+    .monogram { max-width: 140px; font-size: 2.8rem; }
+    .treatments { grid-template-columns: 1fr; }
+    .treatment, .treatment:nth-child(even) { padding: 18px 0; border-right: 0; }
+    .treatment:nth-child(odd) { border-right: 0; }
+    .hero .wrap { padding-block: 48px 44px; }
+  }
+</style>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Khushboo <span>Beauty</span></a>
+    <nav aria-label="Hoofdmenu">
+      <a href="#over-mij">Over mij</a>
+      <a href="#behandelingen">Behandelingen</a>
+      <a href="#afspraak">Afspraak maken</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Schoonheidssalon</p>
+      <h1>Khushboo Beauty</h1>
+      <p>Persoonlijke verzorging in een rustige sfeer. Even tijd voor jezelf, zodat je naar buiten gaat met een goed gevoel.</p>
+      <p class="meaning"><em>Khushboo</em> betekent geur: iets kleins dat je de hele dag bijblijft.</p>
+      <a class="btn" href="#afspraak">Maak een afspraak</a>
+    </div>
+  </section>
+
+  <section class="block alt" id="over-mij">
+    <div class="wrap">
+      <h2>Over mij</h2>
+      <div class="about">
+        <div class="monogram" aria-hidden="true">S</div>
+        <div>
+          <p>Ik ben Saba. Mensen verzorgen, werken aan hun schoonheid en hun een goed gevoel geven is altijd mijn passie en liefde geweest. Ik ben blij dat ik dat nu als ondernemer kan doen.</p>
+          <p class="sign">Saba</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="behandelingen">
+    <div class="wrap">
+      <h2>Behandelingen</h2>
+      <div class="treatments">
+        <div class="treatment">
+          <h3>Wenkbrauwen</h3>
+          <p>Epileren, harsen of threading, en verven, passend bij je gezicht.</p>
+        </div>
+        <div class="treatment">
+          <h3>Wimpers</h3>
+          <p>Wimpers verven of een lash lift voor een open, frisse blik.</p>
+        </div>
+        <div class="treatment">
+          <h3>Gezichtsbehandeling</h3>
+          <p>Reinigen, scrubben, masker en ontspannende massage, afgestemd op je huid.</p>
+        </div>
+        <div class="treatment">
+          <h3>Ontharen</h3>
+          <p>Harsen van gezicht en lichaam, snel en zorgvuldig.</p>
+        </div>
+        <div class="treatment">
+          <h3>Henna</h3>
+          <p>Mooie hennaversieringen voor feesten, bruiloften of gewoon voor jezelf.</p>
+        </div>
+        <div class="treatment">
+          <h3>Handen en voeten</h3>
+          <p>Manicure en pedicure voor verzorgde handen en voeten.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt contact" id="afspraak">
+    <div class="wrap">
+      <h2>Afspraak maken</h2>
+      <p>Khushboo Beauty opent binnenkort. Adres, openingstijden en contactgegevens volgen hier zodra de salon van start gaat.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Khushboo Beauty</div>
+</footer>
